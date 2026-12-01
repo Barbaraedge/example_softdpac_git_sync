@@ -1,0 +1,20 @@
+services:
+  git_sync:
+    build: ./git_sync/
+    restart: unless-stopped
+    environment:
+      GIT_URL: "https://github.com/your-org/your-softdpac-packages.git"
+      GIT_BRANCH: "main"
+      GIT_PATH: "."          # folder of the repository that holds the exported .zip packages
+      POLL_SECONDS: "60"
+      GIT_TOKEN: ""          # only for private repositories; set it as a secret, do not commit it
+    volumes:
+      - softdpac-integration:/integration
+      - git-sync-state:/state
+
+volumes:
+  # Same volume the SoftdPAC app watches (its INTEGRATION_VOL value, softdpac-integration by default).
+  softdpac-integration:
+    name: softdpac-integration
+  git-sync-state:
+    name: softdpac-git-sync-state
